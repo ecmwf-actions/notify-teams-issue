@@ -1,19 +1,14 @@
 name: Notify Teams - New Issue
-description: |
-  A GitHub Action that notifies of a new Issue via Microsoft Teams.
+description: 'Deprecated: use ecmwf/notify-teams-issue instead.'
 inputs:
   incoming_webhook:
     description: Public URL of the Microsoft Teams incoming webhook.
     required: true
 runs:
-  using: "composite"
+  using: composite
   steps:
-    - name: Send notification to Teams
-      uses: aliencube/microsoft-teams-actions@7af536b59221419054c51e25db4dd180915acb46
-      with:
-        title: "New issue: ${{ github.event.issue.title }}"
-        summary: "New issue: ${{ github.event.issue.title }}"
-        text: "Opened by ${{ github.event.issue.user.login }}"
-        theme_color: "#00ccff"
-        actions: '[{ "@type": "OpenUri", "name": "View issue", "targets": [{ "os": "default", "uri": "${{ github.event.issue.html_url }}" }]}]'
-        webhook_uri: ${{ inputs.incoming_webhook }}
+  - name: Deprecated
+    shell: bash
+    run: |
+      echo "::error::ecmwf-actions/notify-teams-issue is deprecated: use ecmwf/notify-teams-issue instead."
+      exit 1
